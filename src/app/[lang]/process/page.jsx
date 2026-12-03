@@ -1,4 +1,5 @@
 import { ContactSection } from '@/components/ContactSection'
+import { FeatureIcon } from '@/components/FeatureIcon'
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
 import { GridList, GridListItem } from '@/components/GridList'
@@ -25,9 +26,9 @@ export async function generateMetadata({ params }) {
   }
 }
 
-function Section({ title, image, children }) {
+function Section({ title, image, icon, children }) {
   return (
-    <Container className="group/section [counter-increment:section]">
+    <Container className="group/section">
       <div className="lg:flex lg:items-center lg:justify-end lg:gap-x-8 lg:group-even/section:justify-start xl:gap-x-20">
         <div className="flex justify-center">
           <FadeIn className="w-[33.75rem] flex-none lg:w-[45rem]">
@@ -40,11 +41,8 @@ function Section({ title, image, children }) {
         </div>
         <div className="mt-12 lg:mt-0 lg:w-[37rem] lg:flex-none lg:group-even/section:order-first">
           <FadeIn>
-            <div
-              className="font-display text-base font-semibold before:text-brand-yellow before:content-['/_'] after:text-neutral-950 after:content-[counter(section,decimal-leading-zero)]"
-              aria-hidden="true"
-            />
-            <h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-neutral-950 sm:text-4xl">
+            <FeatureIcon name={icon} />
+            <h2 className="mt-6 font-display text-3xl font-medium tracking-tight text-neutral-950 sm:text-4xl">
               {title}
             </h2>
             <div className="mt-6">{children}</div>
@@ -58,7 +56,7 @@ function Section({ title, image, children }) {
 function Distribution({ dict }) {
   const d = dict.process.distribution
   return (
-    <Section title={d.title} image={{ src: imageWarehouse }}>
+    <Section title={d.title} icon="boxes" image={{ src: imageWarehouse }}>
       <div className="space-y-6 text-base text-neutral-600">
         <p>
           {d.p1part1}{' '}
@@ -87,7 +85,7 @@ function Distribution({ dict }) {
 function Academy({ dict }) {
   const a = dict.process.academy
   return (
-    <Section title={a.title} image={{ src: imageAcademy, shape: 1 }}>
+    <Section title={a.title} icon="academy" image={{ src: imageAcademy, shape: 1 }}>
       <div className="space-y-6 text-base text-neutral-600">
         <p>
           {a.p1part1}{' '}
@@ -117,7 +115,7 @@ function Academy({ dict }) {
 function Retail({ dict }) {
   const r = dict.process.retail
   return (
-    <Section title={r.title} image={{ src: imageRetail, shape: 2 }}>
+    <Section title={r.title} icon="store" image={{ src: imageRetail, shape: 2 }}>
       <div className="space-y-6 text-base text-neutral-600">
         <p>
           {r.p1part1}{' '}
@@ -192,7 +190,7 @@ export default async function Process({ params }) {
         <p>{dict.process.description}</p>
       </PageIntro>
 
-      <div className="mt-24 space-y-24 [counter-reset:section] sm:mt-32 sm:space-y-32 lg:mt-40 lg:space-y-40">
+      <div className="mt-20 space-y-20 sm:mt-28 sm:space-y-24 lg:mt-32 lg:space-y-32">
         <Distribution dict={dict} />
         <Academy dict={dict} />
         <Retail dict={dict} />

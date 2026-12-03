@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { ContactSection } from '@/components/ContactSection'
 import { Container } from '@/components/Container'
 import { FadeIn, FadeInStagger } from '@/components/FadeIn'
+import { FeatureIcon } from '@/components/FeatureIcon'
 import { HomeStats } from '@/components/HomeStats'
 import { ImageSlider } from '@/components/ImageSlider'
 import { PageIntro } from '@/components/PageIntro'
@@ -184,6 +185,9 @@ function Incentive({ incentive, sliderLabels }) {
   )
 }
 
+// Үнэт зүйлсийн дарааллаар: хариуцлага, чанар, мэргэжлийн байдал, харилцан үнэ цэнэ, хамтын өсөлт, түншлэл
+const VALUE_ICONS = ['shield', 'badge', 'sparkles', 'exchange', 'growth', 'link']
+
 function Culture({ dict }) {
   const values = dict.about.culture.valuesList || []
   return (
@@ -203,9 +207,7 @@ function Culture({ dict }) {
               <li key={value.title} className="flex">
                 <FadeIn className="flex w-full">
                   <div className="group w-full rounded-3xl bg-white/5 p-8 ring-1 ring-white/10 transition duration-300 hover:bg-white/10 hover:ring-white/25">
-                    <p className="font-display text-sm font-semibold text-neutral-400 transition-colors duration-300 group-hover:text-brand-yellow">
-                      {String(i + 1).padStart(2, '0')}
-                    </p>
+                    <FeatureIcon name={VALUE_ICONS[i]} tone="dark" />
                     <h3 className="mt-6 font-display text-lg font-semibold text-white">
                       {value.title}
                     </h3>

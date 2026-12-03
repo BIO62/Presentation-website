@@ -7,6 +7,7 @@ import { Container } from '@/components/Container'
 import { FadeIn, FadeInStagger } from '@/components/FadeIn'
 import { HeroIntro } from '@/components/HeroIntro'
 import { HeroSlider } from '@/components/HeroSlider'
+import { FeatureIcon } from '@/components/FeatureIcon'
 import { HomeStats } from '@/components/HomeStats'
 import { ImageSlider } from '@/components/ImageSlider'
 import { NewsSection } from '@/components/NewsSection'
@@ -165,20 +166,20 @@ function OnlineShops({ phoneLabel }) {
   )
 }
 
+// Чиглэл бүрийн тэмдэг: сургалт, B2B нийлүүлэлт, дэлгүүр, хүргэлт/онлайн
+const SERVICE_ICONS = { academy: 'academy', salon: 'boxes', retail: 'store', online: 'truck' }
+
 function Services({ dict, lang }) {
   return (
     <Container className="mt-20 sm:mt-28 lg:mt-32">
-      <div className="space-y-20 sm:space-y-24 lg:space-y-32">
+      <div className="space-y-16 sm:space-y-20 lg:space-y-24">
         {SERVICE_KEYS.map((key, i) => {
           let service = dict.services[key]
 
           return (
             <FadeIn key={key}>
               <article>
-                <p className="font-display text-sm font-semibold text-neutral-400">
-                  {String(i + 1).padStart(2, '0')}
-                </p>
-                <div className="mt-6 grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
                   <ImageSlider
                     images={serviceGalleries[key]}
                     alt={service.title}
@@ -186,6 +187,7 @@ function Services({ dict, lang }) {
                     className={clsx('min-w-0', i % 2 === 1 && 'lg:order-2')}
                   />
                   <div className="min-w-0">
+                    <FeatureIcon name={SERVICE_ICONS[key]} className="mb-6" />
                     <h3 className="font-display text-2xl font-semibold text-neutral-950 sm:text-3xl">
                       {service.title}
                     </h3>

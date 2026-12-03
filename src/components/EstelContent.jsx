@@ -2,6 +2,10 @@ import { FadeIn, FadeInStagger } from '@/components/FadeIn'
 import { ImageSlider } from '@/components/ImageSlider'
 import { ScrollToHash } from '@/components/ScrollToHash'
 import { estelGalleries, getEstelPage } from '@/data/estelPage'
+import { FeatureIcon } from '@/components/FeatureIcon'
+
+// Academy-ийн давуу талууд: онол+практик, хөтөлбөр, орон нутаг, салбарын хөгжил
+const FEATURE_ICONS = ['academy', 'book', 'pin', 'growth']
 
 const prose = 'mx-auto max-w-3xl'
 const wide = 'mx-auto max-w-5xl'
@@ -124,9 +128,7 @@ export function EstelContent({ lang, sliderLabels }) {
               <li key={feature.title} className="flex">
                 <FadeIn className="flex w-full">
                   <div className="w-full rounded-3xl bg-white p-6 ring-1 ring-neutral-950/10 sm:p-8">
-                    <p className="font-display text-sm font-semibold text-neutral-400">
-                      {String(i + 1).padStart(2, '0')}
-                    </p>
+                    <FeatureIcon name={FEATURE_ICONS[i]} />
                     <p className="mt-4 text-base leading-relaxed text-neutral-600">
                       <strong className="font-semibold text-neutral-950">
                         {feature.title}
