@@ -73,16 +73,23 @@ function getActiveLang(path) {
   return match ? match[1] : 'mn'
 }
 
+// Сайтын 3 хэл эхэнд, дараа нь хөрш/түнш орнуудын мэндчилгээ
 const baseGreetings = [
   { code: 'mn', text: 'Сайн байна уу' },
-  { code: 'ru', text: 'Привет' },
+  { code: 'ru', text: 'Здравствуйте' },
   { code: 'en', text: 'Hello' },
+  { code: 'zh', text: '你好' },
+  { code: 'ko', text: '안녕하세요' },
+  { code: 'ja', text: 'こんにちは' },
+  { code: 'fr', text: 'Bonjour' },
+  { code: 'de', text: 'Hallo' },
+  { code: 'it', text: 'Ciao' },
 ]
 
-// Үг бүрийн харагдах хугацаа (ms): эхний (хуудасны хэл), дунд, сүүлийн
-const FIRST_MS = 600
-const MIDDLE_MS = 450
-const LAST_MS = 500
+// Үг бүрийн харагдах хугацаа (ms): эхний (хуудасны хэл), дунд, сүүлийн. Нийт ≈2.3с
+const FIRST_MS = 520
+const MIDDLE_MS = 180
+const LAST_MS = 420
 
 function getGreetingsForLocale(locale) {
   const primary =
