@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import clsx from 'clsx'
 import { animate, motion, useInView, useReducedMotion } from 'framer-motion'
 
@@ -67,7 +68,8 @@ function CountUp({ raw, start, delay }) {
   )
 }
 
-export function HomeStats({ stats, className }) {
+// band: цэнхэр тууз дээр шар тоо (нүүр хуудас). Үгүй бол цагаан дэвсгэр, шар зураас
+export function HomeStats({ stats, className, band = false }) {
   const ref = useRef(null)
   const reduceMotion = useReducedMotion()
   const inView = useInView(ref, { once: true, amount: 0.3 })
@@ -79,8 +81,7 @@ export function HomeStats({ stats, className }) {
   const baseDelay = 0.3
   const stagger = 0.12
 
-  return (
-    <Container className={className}>
+  const list = (
       <motion.ul
         ref={ref}
         role="list"
@@ -93,8 +94,11 @@ export function HomeStats({ stats, className }) {
           },
         }}
         className={clsx(
-          'grid gap-x-4 gap-y-12 sm:gap-x-8',
-          stats.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+          'relative grid gap-x-4 sm:gap-x-8',
+          // Цэнхэр туузанд утсан дээр нэг багана: "10,000+" зэрэг урт тоо 375px-д багтана
+          band
+            ? clsx('grid-cols-1 gap-y-8', stats.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3')
+            : clsx('gap-y-12', stats.length === 2 ? 'grid-cols-2' : 'grid-cols-3')
         )}
       >
         {stats.map(([value, label], index) => (
@@ -111,7 +115,10 @@ export function HomeStats({ stats, className }) {
           >
             <motion.div
               aria-hidden="true"
-              className="mb-6 h-px origin-left bg-neutral-950/10"
+              className={clsx(
+                'mb-6 origin-left',
+                band ? 'h-px bg-white/25 max-sm:mb-4' : 'h-0.5 w-12 bg-brand-yellow'
+              )}
               variants={{
                 hidden: { scaleX: 0 },
                 visible: {
@@ -120,17 +127,51 @@ export function HomeStats({ stats, className }) {
                 },
               }}
             />
-            <p className="whitespace-nowrap font-display text-[1.375rem] font-semibold text-neutral-950 sm:text-4xl lg:text-5xl">
+            <p
+              className={clsx(
+                'whitespace-nowrap font-display font-semibold',
+                band
+                  ? 'text-4xl text-brand-yellow sm:text-5xl lg:text-6xl'
+                  : 'text-[1.375rem] text-neutral-950 sm:text-4xl lg:text-5xl'
+              )}
+            >
               <CountUp
                 raw={value}
                 start={start}
                 delay={baseDelay + index * stagger + 0.1}
               />
             </p>
-            <p className="mt-2 text-xs leading-snug text-neutral-600 sm:text-base">{label}</p>
+            <p
+              className={clsx(
+                'mt-2 text-xs leading-snug sm:text-base',
+                band ? 'text-white/80' : 'text-neutral-600'
+              )}
+            >
+              {label}
+            </p>
           </motion.li>
         ))}
       </motion.ul>
+  )
+
+  return (
+    <Container className={className}>
+      {band ? (
+        <div className="relative isolate overflow-hidden rounded-4xl bg-brand-blue px-6 py-10 sm:px-12 sm:py-16 lg:px-16">
+          {/* Ард нь логоны бүдэг тэмдэг (about-ийн "Бидний зорилго" карттай ижил) */}
+          <Image
+            src="/logomark-white.png"
+            alt=""
+            aria-hidden="true"
+            width={512}
+            height={512}
+            className="pointer-events-none absolute -bottom-20 -right-16 -z-10 w-56 opacity-[0.07] sm:-bottom-28 sm:w-80 lg:w-96"
+          />
+          {list}
+        </div>
+      ) : (
+        list
+      )}
     </Container>
   )
 }

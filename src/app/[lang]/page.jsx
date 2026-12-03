@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
 }
 
 function Stats({ dict }) {
-  return <HomeStats stats={dict.stats} className="mt-24 sm:mt-32 lg:mt-40" />
+  return <HomeStats band stats={dict.stats} className="mt-20 sm:mt-28 lg:mt-32" />
 }
 
 function CaseStudies({ dict, lang }) {
@@ -56,7 +56,7 @@ function CaseStudies({ dict, lang }) {
   ]
 
   return (
-    <Container className="mt-24 sm:mt-32 lg:mt-40">
+    <Container className="mt-20 sm:mt-28 lg:mt-32">
       <FadeInStagger className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         {caseStudies.map((caseStudy) => (
           <FadeIn key={caseStudy.client} className="flex">
@@ -167,7 +167,7 @@ function OnlineShops({ phoneLabel }) {
 
 function Services({ dict, lang }) {
   return (
-    <Container className="mt-24 sm:mt-32 lg:mt-40">
+    <Container className="mt-20 sm:mt-28 lg:mt-32">
       <div className="space-y-20 sm:space-y-24 lg:space-y-32">
         {SERVICE_KEYS.map((key, i) => {
           let service = dict.services[key]
@@ -288,7 +288,7 @@ export default async function Home({ params }) {
       <CaseStudies dict={dict} lang={lang} />
 
       <TestimonialRotator
-        className="mt-24 sm:mt-32 lg:mt-40"
+        className="mt-20 sm:mt-28 lg:mt-32"
         lang={lang}
       />
 
