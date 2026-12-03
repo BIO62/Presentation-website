@@ -40,9 +40,9 @@ function Section({ title, image, icon, children }) {
           </FadeIn>
         </div>
         <div className="mt-12 lg:mt-0 lg:w-[37rem] lg:flex-none lg:group-even/section:order-first">
-          <FadeIn>
-            <FeatureIcon name={icon} />
-            <h2 className="mt-6 font-display text-3xl font-medium tracking-tight text-neutral-950 sm:text-4xl">
+          <FadeIn className="relative isolate">
+            <FeatureIcon name={icon} className="-left-6 -top-12 h-36 w-36 text-brand-yellow/40 sm:-left-10 sm:-top-16 sm:h-48 sm:w-48" />
+            <h2 className="font-display text-3xl font-medium tracking-tight text-neutral-950 sm:text-4xl">
               {title}
             </h2>
             <div className="mt-6">{children}</div>

@@ -186,8 +186,8 @@ function Services({ dict, lang }) {
                     labels={dict.services.slider}
                     className={clsx('min-w-0', i % 2 === 1 && 'lg:order-2')}
                   />
-                  <div className="min-w-0">
-                    <FeatureIcon name={SERVICE_ICONS[key]} className="mb-6" />
+                  <div className="relative isolate min-w-0">
+                    <FeatureIcon name={SERVICE_ICONS[key]} className="-left-6 -top-12 h-36 w-36 text-brand-yellow/40 sm:-left-10 sm:-top-16 sm:h-48 sm:w-48" />
                     <h3 className="font-display text-2xl font-semibold text-neutral-950 sm:text-3xl">
                       {service.title}
                     </h3>

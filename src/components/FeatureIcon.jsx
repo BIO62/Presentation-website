@@ -35,33 +35,23 @@ const paths = {
   ],
 }
 
-// light: цагаан дэвсгэр дээр цэнхэр дөрвөлжин, шар тэмдэг
-// dark: цэнхэр дэвсгэр дээр тунгалаг дөрвөлжин, шар тэмдэг (group hover-оор шар болно)
-export function FeatureIcon({ name, tone = 'light', className }) {
+// Текстийн ард байрлах том, бүдэг тэмдэг: layout-д зай эзлэхгүй (absolute).
+// Эцэг элемент нь `relative isolate` байх ёстой; байрлал, өнгийг className-ээр өгнө.
+export function FeatureIcon({ name, className }) {
   return (
-    <span
+    <svg
       aria-hidden="true"
-      className={clsx(
-        'inline-flex h-12 w-12 flex-none items-center justify-center rounded-2xl transition-colors duration-300',
-        tone === 'dark'
-          ? 'bg-white/10 text-brand-yellow ring-1 ring-white/15 group-hover:bg-brand-yellow group-hover:text-neutral-950'
-          : 'bg-brand-blue text-brand-yellow shadow-lg shadow-brand-blue/20',
-        className
-      )}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={clsx('pointer-events-none absolute -z-10 transition-colors duration-500', className)}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-6 w-6"
-      >
-        {(paths[name] ?? paths.sparkles).map((d) => (
-          <path key={d} d={d} />
-        ))}
-      </svg>
-    </span>
+      {(paths[name] ?? paths.sparkles).map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
   )
 }
