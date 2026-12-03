@@ -93,7 +93,7 @@ export default async function Contact({ params }) {
         <p>{dict.contact.pageDescription}</p>
       </PageIntro>
 
-      <Container className="mt-24 sm:mt-32 lg:mt-40">
+      <Container className="mt-20 sm:mt-28 lg:mt-32">
         <div className="grid grid-cols-1 gap-x-8 gap-y-24 lg:grid-cols-2">
           <ContactForm dict={dict} lang={lang} />
           <ContactDetails dict={dict} />
@@ -103,7 +103,7 @@ export default async function Contact({ params }) {
       <BranchList
         groups={getBranchGroups(lang)}
         labels={dict.branches}
-        className="mt-24 sm:mt-32 lg:mt-40"
+        className="mt-20 sm:mt-28 lg:mt-32"
       />
     </>
   )

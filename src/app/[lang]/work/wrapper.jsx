@@ -189,7 +189,7 @@ export default async function CaseStudyLayout({ children, _segments, params }) {
 
   return (
     <>
-      <article className="mt-24 sm:mt-32 lg:mt-40">
+      <article className="mt-20 sm:mt-28 lg:mt-32">
         <header>
           <PageIntro eyebrow={aboutBrandEyebrow} title={localizedTitle} centered>
             <p>{localizedDescription}</p>
@@ -237,7 +237,7 @@ export default async function CaseStudyLayout({ children, _segments, params }) {
           </FadeIn>
         </header>
 
-        <Container className="mt-24 sm:mt-32 lg:mt-40">
+        <Container className="mt-20 sm:mt-28 lg:mt-32">
           {id === 'estel' ? (
             <EstelContent lang={lang} sliderLabels={dict.services.slider} />
           ) : (
@@ -258,7 +258,7 @@ export default async function CaseStudyLayout({ children, _segments, params }) {
 
       {moreCaseStudies.length > 0 && (
         <PageLinks
-          className="mt-24 sm:mt-32 lg:mt-40"
+          className="mt-20 sm:mt-28 lg:mt-32"
           title={moreBrandsLabel}
           pages={moreCaseStudies}
           readMoreLabel={readMoreLabel}

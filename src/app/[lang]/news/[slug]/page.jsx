@@ -50,7 +50,7 @@ export default async function NewsArticle({ params }) {
   const dict = await getDictionary(lang)
 
   return (
-    <Container as="article" className="mt-24 sm:mt-32 lg:mt-40">
+    <Container as="article" className="mt-20 sm:mt-28 lg:mt-32">
       <FadeIn>
         <Link
           href={`/${lang}/blog`}

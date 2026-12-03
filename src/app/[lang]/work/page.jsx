@@ -55,7 +55,7 @@ export default async function Work({ params }) {
         <p>{dict.work.description}</p>
       </PageIntro>
 
-      <Container className="mt-24 sm:mt-32 lg:mt-40">
+      <Container className="mt-20 sm:mt-28 lg:mt-32">
         <FadeInStagger className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {brands.map((brand) => (
             <FadeIn key={brand.name} className="flex">

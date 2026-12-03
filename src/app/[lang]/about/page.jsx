@@ -87,7 +87,7 @@ export async function generateMetadata({ params }) {
 
 function Mission({ mission }) {
   return (
-    <Container className="mt-24 sm:mt-32 lg:mt-40">
+    <Container className="mt-20 sm:mt-28 lg:mt-32">
       <FadeIn>
         <div className="relative isolate overflow-hidden rounded-4xl bg-brand-blue px-6 py-12 sm:px-12 sm:py-16 lg:px-20 lg:py-24">
           {/* Ард нь логоны бүдэг тэмдэг */}
@@ -118,7 +118,7 @@ function History({ timeline }) {
     <>
       <SectionIntro
         title={timeline.title}
-        className="mt-24 sm:mt-32 lg:mt-40"
+        className="mt-20 sm:mt-28 lg:mt-32"
       />
       <Container className="mt-16">
         <Timeline items={timeline.items} />
@@ -130,7 +130,7 @@ function History({ timeline }) {
 // Хамт олон: гарчиг + хамт олны зургийн слайдер
 function TeamSpirit({ team, sliderLabels }) {
   return (
-    <Container className="mt-24 sm:mt-32 lg:mt-40">
+    <Container className="mt-20 sm:mt-28 lg:mt-32">
       <FadeIn>
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <div className="min-w-0">
@@ -154,7 +154,7 @@ function TeamSpirit({ team, sliderLabels }) {
 // Шилдэг ажилтны урамшууллын хөтөлбөр: зураг зүүн, текст баруун
 function Incentive({ incentive, sliderLabels }) {
   return (
-    <Container className="mt-24 sm:mt-32 lg:mt-40">
+    <Container className="mt-20 sm:mt-28 lg:mt-32">
       <FadeIn>
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
           <ImageSlider

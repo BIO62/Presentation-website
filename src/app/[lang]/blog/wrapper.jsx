@@ -40,7 +40,7 @@ export default async function BlogArticleWrapper({ children, _segments, params }
 
   return (
     <>
-      <Container as="article" className="mt-24 sm:mt-32 lg:mt-40">
+      <Container as="article" className="mt-20 sm:mt-28 lg:mt-32">
         <FadeIn>
           <header className="mx-auto flex max-w-5xl flex-col text-center">
             <h1 className="mt-6 font-display text-5xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-6xl">
@@ -59,7 +59,7 @@ export default async function BlogArticleWrapper({ children, _segments, params }
         </FadeIn>
 
         <FadeIn>
-          <MDXComponents.wrapper className="mt-24 sm:mt-32 lg:mt-40">
+          <MDXComponents.wrapper className="mt-20 sm:mt-28 lg:mt-32">
             {Translated ? (
               <MDXComponents.Typography>
                 <Translated />
@@ -73,7 +73,7 @@ export default async function BlogArticleWrapper({ children, _segments, params }
 
       {moreArticles.length > 0 && (
         <PageLinks
-          className="mt-24 sm:mt-32 lg:mt-40"
+          className="mt-20 sm:mt-28 lg:mt-32"
           title={moreArticlesLabel}
           pages={moreArticles}
           readMoreLabel={readMoreLabel}

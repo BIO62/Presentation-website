@@ -41,7 +41,7 @@ export default async function Blog({ params }) {
       </PageIntro>
 
       {/* Шинэ мэдээ (src/data/news.js): шинэ нь эхэндээ */}
-      <Container className="mt-24 sm:mt-32 lg:mt-40">
+      <Container className="mt-20 sm:mt-28 lg:mt-32">
         <FadeInStagger className="grid grid-cols-1 gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {news.map((item) => (
             <FadeIn key={item.slug}>
@@ -52,7 +52,7 @@ export default async function Blog({ params }) {
       </Container>
 
       {/* Өмнөх MDX нийтлэлүүд */}
-      <Container className="mt-24 sm:mt-32 lg:mt-40">
+      <Container className="mt-20 sm:mt-28 lg:mt-32">
         <FadeIn>
           <Border className="pt-16">
             <h2 className="font-display text-2xl font-semibold text-neutral-950">
