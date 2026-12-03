@@ -271,13 +271,38 @@ function TopBar({ lang = 'mn', dict, expanded, pathname, overHero = false }) {
   )
 }
 
-// Доод голд байнга харагдах "Цэс" товч + хэл солих
+// Доош гүйлгэхэд нуугдаж, дээш гүйлгэх эсвэл хуудасны төгсгөлд хүрэхэд гарч ирнэ:
+// ингэснээр уншиж байх үед текст, гарчгийг дардаггүй
+function useDockHidden() {
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    let lastY = window.scrollY
+    function onScroll() {
+      const y = window.scrollY
+      const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 80
+      if (y < 120 || atBottom) setHidden(false)
+      else if (Math.abs(y - lastY) > 8) setHidden(y > lastY)
+      lastY = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return hidden
+}
+
+// Доод голд байрлах "Цэс" товч + хэл солих
 function MenuDock({ expanded, onToggle, toggleRef, panelId, lang }) {
   const labels = MENU_LABELS[lang] ?? MENU_LABELS.mn
   const label = expanded ? labels.close : labels.open
+  const hidden = useDockHidden() && !expanded
 
   return (
-    <div className="fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-x-2">
+    <div
+      className={clsx(
+        'fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-x-2 transition duration-500 ease-[cubic-bezier(.2,1,.3,1)] focus-within:translate-y-0 focus-within:opacity-100',
+        hidden && 'pointer-events-none translate-y-[calc(100%+2rem)] opacity-0'
+      )}
+    >
       <LanguageSwitcher currentLang={lang} dropUp />
       <button
         ref={toggleRef}
@@ -288,7 +313,7 @@ function MenuDock({ expanded, onToggle, toggleRef, panelId, lang }) {
         aria-label={label}
         className="group flex h-10 items-stretch overflow-hidden rounded-md shadow-lg shadow-neutral-950/20"
       >
-        <span className="relative flex w-10 items-center justify-center rounded-l-md bg-neutral-950 ring-1 ring-inset ring-white/20">
+        <span className="relative flex w-10 items-center justify-center rounded-l-md bg-neutral-950 ring-1 ring-inset ring-white/30">
           <span
             className={clsx(
               'absolute h-0.5 w-4 bg-brand-yellow transition-transform duration-700 ease-[cubic-bezier(.2,1.33,.25,1)]',
