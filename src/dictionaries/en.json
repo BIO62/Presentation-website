@@ -122,7 +122,10 @@
     "newsletter": {
       "title": "Subscribe to Newsletter",
       "description": "Stay up to date with our new projects, interesting articles, and the latest industry news.",
-      "placeholder": "Enter your email address..."
+      "placeholder": "Enter your email address...",
+      "success": "Thank you! Your email has been registered.",
+      "error": "Could not send. Please try again.",
+      "message": "Newsletter subscription"
     },
     "copyright": "All rights reserved"
   },
