@@ -206,14 +206,13 @@ function Culture({ dict }) {
             {values.map((value, i) => (
               <li key={value.title} className="flex">
                 <FadeIn className="flex w-full">
-                  <div className="group relative isolate w-full overflow-hidden rounded-3xl bg-white/5 p-8 ring-1 ring-white/10 transition duration-300 hover:bg-white/10 hover:ring-white/25">
-                    <FeatureIcon
-                      name={VALUE_ICONS[i]}
-                      className="-right-5 -top-5 h-32 w-32 text-white/10 group-hover:text-brand-yellow/40"
-                    />
-                    <h3 className="font-display text-lg font-semibold text-white">
-                      {value.title}
-                    </h3>
+                  <div className="group w-full rounded-3xl bg-white/5 p-8 ring-1 ring-white/10 transition duration-300 hover:bg-white/10 hover:ring-white/25">
+                    <div className="flex items-center gap-x-4">
+                      <FeatureIcon name={VALUE_ICONS[i]} tone="dark" />
+                      <h3 className="font-display text-lg font-semibold text-white">
+                        {value.title}
+                      </h3>
+                    </div>
                     <p className="mt-3 text-base text-neutral-300">
                       {value.text}
                     </p>

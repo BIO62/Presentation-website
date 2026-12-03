@@ -35,23 +35,36 @@ const paths = {
   ],
 }
 
-// Текстийн ард байрлах том, бүдэг тэмдэг: layout-д зай эзлэхгүй (absolute).
-// Эцэг элемент нь `relative isolate` байх ёстой; байрлал, өнгийг className-ээр өгнө.
-export function FeatureIcon({ name, className }) {
+// Гарчгийн хажууд, нэг мөрөнд байрлах тэмдэг.
+// size lg: том гарчгийн (text-3xl) хажууд, md: картын жижиг гарчгийн хажууд
+// tone light: цэнхэр градиент дөрвөлжин, шар тэмдэг; dark: цэнхэр дэвсгэр дээр тунгалаг
+export function FeatureIcon({ name, tone = 'light', size = 'md', className }) {
+  const lg = size === 'lg'
   return (
-    <svg
+    <span
       aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={clsx('pointer-events-none absolute -z-10 transition-colors duration-500', className)}
+      className={clsx(
+        'relative inline-flex flex-none items-center justify-center transition-colors duration-300',
+        lg ? 'h-14 w-14 rounded-2xl sm:h-[4.25rem] sm:w-[4.25rem] sm:rounded-[1.375rem]' : 'h-12 w-12 rounded-2xl',
+        tone === 'dark'
+          ? 'bg-white/10 text-brand-yellow ring-1 ring-white/15 group-hover:bg-brand-yellow group-hover:text-neutral-950'
+          : 'bg-gradient-to-br from-brand-blue to-brand-blue-light text-brand-yellow shadow-lg shadow-brand-blue/25 ring-1 ring-inset ring-white/15',
+        className
+      )}
     >
-      {(paths[name] ?? paths.sparkles).map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </svg>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={lg ? 'h-7 w-7 sm:h-9 sm:w-9' : 'h-6 w-6'}
+      >
+        {(paths[name] ?? paths.sparkles).map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </svg>
+    </span>
   )
 }

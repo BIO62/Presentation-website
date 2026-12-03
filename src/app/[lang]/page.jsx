@@ -179,19 +179,35 @@ function Services({ dict, lang }) {
           return (
             <FadeIn key={key}>
               <article>
-                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                {/* Утсан дээр: гарчиг → зураг → текст. Desktop: зураг нэг талд (2 мөр), гарчиг+текст нөгөө талд */}
+                <div className="grid grid-cols-1 gap-y-6 sm:gap-y-8 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-16 lg:gap-y-0">
+                  <div
+                    className={clsx(
+                      'flex min-w-0 items-center gap-x-4 lg:row-start-2',
+                      i % 2 === 1 ? 'lg:col-start-1' : 'lg:col-start-2'
+                    )}
+                  >
+                    <FeatureIcon name={SERVICE_ICONS[key]} size="lg" />
+                    <h3 className="font-display text-2xl font-semibold text-neutral-950 sm:text-3xl">
+                      {service.title}
+                    </h3>
+                  </div>
                   <ImageSlider
                     images={serviceGalleries[key]}
                     alt={service.title}
                     labels={dict.services.slider}
-                    className={clsx('min-w-0', i % 2 === 1 && 'lg:order-2')}
+                    className={clsx(
+                      'min-w-0 lg:row-span-4 lg:row-start-1 lg:self-center',
+                      i % 2 === 1 ? 'lg:col-start-2' : 'lg:col-start-1'
+                    )}
                   />
-                  <div className="relative isolate min-w-0">
-                    <FeatureIcon name={SERVICE_ICONS[key]} className="-left-6 -top-12 h-36 w-36 text-brand-yellow/40 sm:-left-10 sm:-top-16 sm:h-48 sm:w-48" />
-                    <h3 className="font-display text-2xl font-semibold text-neutral-950 sm:text-3xl">
-                      {service.title}
-                    </h3>
-                    <p className="mt-6 text-base leading-relaxed text-neutral-600 sm:text-lg">
+                  <div
+                    className={clsx(
+                      'min-w-0 lg:row-start-3',
+                      i % 2 === 1 ? 'lg:col-start-1' : 'lg:col-start-2'
+                    )}
+                  >
+                    <p className="text-base lg:mt-6 leading-relaxed text-neutral-600 sm:text-lg">
                       {withHighlight(service.description, service.highlight)}
                     </p>
                     {key === 'academy' && (

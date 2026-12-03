@@ -127,11 +127,8 @@ export function EstelContent({ lang, sliderLabels }) {
             {academy.features.map((feature, i) => (
               <li key={feature.title} className="flex">
                 <FadeIn className="flex w-full">
-                  <div className="relative isolate w-full overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-neutral-950/10 sm:p-8">
-                    <FeatureIcon
-                      name={FEATURE_ICONS[i]}
-                      className="-bottom-6 -right-6 h-32 w-32 text-brand-yellow/30"
-                    />
+                  <div className="flex w-full items-start gap-x-4 rounded-3xl bg-white p-6 ring-1 ring-neutral-950/10 sm:p-8">
+                    <FeatureIcon name={FEATURE_ICONS[i]} />
                     <p className="text-base leading-relaxed text-neutral-600">
                       <strong className="font-semibold text-neutral-950">
                         {feature.title}
