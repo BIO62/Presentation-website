@@ -70,7 +70,8 @@ async function fetchPage(token) {
 }
 
 export async function getFacebookNews() {
-  const tokens = PAGES.map((p) => process.env[p.env]).filter(Boolean)
+  // Хашилт, зай, "access_token": гэх мэт хамт хуулагдсан илүү тэмдэгтийг хаяж зөвхөн token-ийг авна
+  const tokens = PAGES.map((p) => process.env[p.env]?.match(/EAA[A-Za-z0-9]+/)?.[0]).filter(Boolean)
   const lists = await Promise.all(tokens.map(fetchPage))
   return lists.flat()
 }
