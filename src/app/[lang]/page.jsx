@@ -255,7 +255,7 @@ export default async function Home({ params }) {
       />
 
       <NewsSection
-        items={getNews(lang)}
+        items={await getNews(lang)}
         labels={dict.news}
         allHref={`/${lang}/blog`}
         className="mt-10 sm:mt-14 lg:mt-16"

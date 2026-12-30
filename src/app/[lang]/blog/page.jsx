@@ -29,7 +29,7 @@ export default async function Blog({ params }) {
   const { lang } = params
   const dict = await getDictionary(lang)
   const articles = await loadMDXMetadata('blog', lang)
-  const news = getNews(lang)
+  const news = await getNews(lang)
 
   const readMoreLabel =
     lang === 'ru' ? 'Читать далее' : lang === 'en' ? 'Read more' : 'Цааш унших'

@@ -19,6 +19,8 @@
 //        published: true,                  // false бол хаана ч харагдахгүй
 //      }
 
+import { getFacebookNews } from '@/lib/facebook'
+
 import newsDeluxe from '@/images/site/news/news-2026-06-08-deluxe.jpg'
 import newsOmc1 from '@/images/site/news/news-2026-10-20-omc-1-estel.jpg'
 import newsOmc2 from '@/images/site/news/news-2026-10-20-omc-2.jpg'
@@ -419,12 +421,12 @@ function formatRange(date, endDate) {
   return endDate ? `${md(date)} – ${md(endDate)}` : md(date)
 }
 
-// Нийтлэгдсэн мэдээ, огноогоор эрэмбэлсэн (шинэ нь эхэндээ)
-function publishedNews() {
-  return news
-    .filter((item) => item.published && item.image && item.date && item.slug)
-    .slice()
-    .sort((a, b) => b.date.localeCompare(a.date))
+// Нийтлэгдсэн мэдээ + Facebook-ийн постууд, огноогоор эрэмбэлсэн (шинэ нь эхэндээ)
+async function publishedNews() {
+  const manual = news.filter((item) => item.published && item.image && item.date && item.slug)
+  const known = new Set(manual.map((item) => item.link))
+  const fb = (await getFacebookNews()).filter((item) => !known.has(item.link))
+  return [...manual, ...fb].sort((a, b) => b.date.localeCompare(a.date))
 }
 
 function localize(item, lang) {
@@ -443,16 +445,16 @@ function localize(item, lang) {
 }
 
 // Нүүр хуудасны картууд
-export function getNews(lang) {
-  return publishedNews().map((item) => localize(item, lang))
+export async function getNews(lang) {
+  return (await publishedNews()).map((item) => localize(item, lang))
 }
 
 // Дотоод хуудас: олдохгүй бол null
-export function getNewsItem(slug, lang) {
-  const item = publishedNews().find((n) => n.slug === slug)
+export async function getNewsItem(slug, lang) {
+  const item = (await publishedNews()).find((n) => n.slug === slug)
   return item ? localize(item, lang) : null
 }
 
-export function getNewsSlugs() {
-  return publishedNews().map((item) => item.slug)
+export async function getNewsSlugs() {
+  return (await publishedNews()).map((item) => item.slug)
 }

@@ -10,13 +10,12 @@ import { getDictionary, locales } from '@/dictionaries/index'
 const SITE_NAME = 'Тэнгэрийн Илгээмж'
 
 export async function generateStaticParams() {
-  return locales.flatMap((lang) =>
-    getNewsSlugs().map((slug) => ({ lang, slug }))
-  )
+  const slugs = await getNewsSlugs()
+  return locales.flatMap((lang) => slugs.map((slug) => ({ lang, slug })))
 }
 
 export async function generateMetadata({ params }) {
-  const item = getNewsItem(params.slug, params.lang)
+  const item = await getNewsItem(params.slug, params.lang)
   if (!item) return {}
 
   return {
@@ -44,7 +43,7 @@ export async function generateMetadata({ params }) {
 
 export default async function NewsArticle({ params }) {
   const { lang, slug } = params
-  const item = getNewsItem(slug, lang)
+  const item = await getNewsItem(slug, lang)
   if (!item) notFound()
 
   const dict = await getDictionary(lang)

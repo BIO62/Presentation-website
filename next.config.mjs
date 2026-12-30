@@ -14,6 +14,10 @@ import { unifiedConditional } from 'unified-conditional'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx'],
+  // Facebook постын зургууд (src/lib/facebook.js)
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: '**.fbcdn.net' }],
+  },
 }
 
 function remarkMDXLayout(source) {
